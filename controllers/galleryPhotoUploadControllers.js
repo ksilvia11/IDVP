@@ -37,7 +37,8 @@ const galleryPhotoUploadPost = async (req, res) => {
 		await sharp(origPath + fileName).resize(100, 100).jpeg({quality: 90}).toFile('./public/gallery/thumbs/' + fileName);
 		//await sharp(req.file.destination + fileName).resize(100, 100).jpeg({quality: 90}).toFile('./public/gallery/thumbs/' + fileName);
 		let sqlReq = 'INSERT INTO galleryphotos (filename, origname, alttext, privacy, userid) VALUES (?,?,?,?,?)';
-		const userId = 1; //see on ajutine, kuni teeme kasutajakontod ja sisselogimise
+		//const userId = 1; //see on ajutine, kuni teeme kasutajakontod ja sisselogimise
+		const userId = req.session.userId;
 		conn = await mysql.createConnection({
 			host: process.env.DB_HOST,
 			user: process.env.DB_USER,

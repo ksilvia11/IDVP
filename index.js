@@ -4,11 +4,13 @@ const textRef = "public/txt/vanasonad.txt";
 const regtextRef = "public/txt/visits.txt";
 const visits = require('./src/lastvisits');
 //moodil andmebaasiga suhtlemiseks (koos async ehk ootamise osaga)
-const mysql = require('mysql2/promise')
+const mysql = require('mysql2/promise');
 //moodul .env keskkonnamuutujate lugemiseks
 require('dotenv').config();
+const session = require('express-session');
 
-const dateTimeET = require("./src/dateTimeET")
+const loginCheck = require('./src/checkLogin');
+const dateTimeET = require("./src/dateTimeET");
 
 const bodyparser = require('body-parser');
 // + dateTimeET.day() + '</p>\n');
@@ -18,6 +20,8 @@ const bodyparser = require('body-parser');
 	
 //käivitan funktsiooni express() ja annan nimeks app
 const app = express();
+//võtame kasutusele ses halduri
+app.use(session({secret: process.env.SES_SECRET, saveUninitialized: false, resave: true}));
 //määrame renderdusmootori: EJS
 app.set('view engine', 'ejs');
 //määrame avalikuna kasutatava kataloogi
@@ -63,13 +67,15 @@ app.get('/', async (req,res)=>{
 
 
 //sisselogitud kasutajate avaleht
-app.get('/home', (req, res) => {
+app.get('/home', loginCheck.isLogin, (req, res) => {
 	res.render('home');
 });
 
 //sisselogitud kasutajate avaleht
 app.get('/logout', (req, res) => {
-	res.render('/');
+	//hävitame sessiooni
+	req.session.destroy();
+	res.redirect('/');
 });
 
 app.get('/vanasona', async (req,res)=>{
@@ -396,5 +402,9 @@ app.use('/signup', signupRouter);
 //kasutajakonto sisselogimine
 const signinRouter = require('./routes/signinRoutes');
 app.use('/signin', signinRouter);
+
+//isiklik pildigalerii
+const myGalleryPhotoRouter = require('./routes/myGalleryPhotoRoutes');
+app.use('/mygalleryphoto', myGalleryPhotoRouter);
 
 app.listen(5213);
