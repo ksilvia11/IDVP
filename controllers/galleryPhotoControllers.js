@@ -5,6 +5,7 @@ const mysql = require('mysql2/promise');
 //@access public
 
 const galleryGet = async (req, res) => {
+	const userName = req.session.userName;
 	let conn;
 	try {
 		conn = await mysql.createConnection({
@@ -18,10 +19,10 @@ const galleryGet = async (req, res) => {
 		const sql = 'SELECT filename, alttext FROM galleryphotos WHERE privacy >= ? AND deleted IS NULL ORDER BY id DESC';
 		const [rows] = await conn.execute(sql, [2]);
 		
-		res.render('galleryphoto', { photos: rows });
+		res.render('galleryphoto', { photos: rows, userName: userName });
 	} catch (err) {
 		console.log('Viga galerii laadimisel: ' + err);
-		res.render('galleryphoto', { photos: [] });
+		res.render('galleryphoto', { photos: [], userName: userName });
 	} finally {
 		if (conn) await conn.end();
 	}

@@ -8,6 +8,7 @@ const mysql = require('mysql2/promise');
 //moodul .env keskkonnamuutujate lugemiseks
 require('dotenv').config();
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 
 const loginCheck = require('./src/checkLogin');
 const dateTimeET = require("./src/dateTimeET");
@@ -20,8 +21,21 @@ const bodyparser = require('body-parser');
 	
 //käivitan funktsiooni express() ja annan nimeks app
 const app = express();
+//mysql ses seadistused
+const options = {
+    host: process.env.DB_HOST,
+	port: 3306,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASS,
+    database: process.env.DB_NAME
+};
+
+const sessionStore = new MySQLStore(options);
+
+
+
 //võtame kasutusele ses halduri
-app.use(session({secret: process.env.SES_SECRET, saveUninitialized: false, resave: true}));
+app.use(session({secret: process.env.SES_SECRET, saveUninitialized: false, resave: true, store: sessionStore}));
 //määrame renderdusmootori: EJS
 app.set('view engine', 'ejs');
 //määrame avalikuna kasutatava kataloogi
@@ -68,7 +82,7 @@ app.get('/', async (req,res)=>{
 
 //sisselogitud kasutajate avaleht
 app.get('/home', loginCheck.isLogin, (req, res) => {
-	res.render('home');
+	res.render('home', { userName: req.session.userName });
 });
 
 //sisselogitud kasutajate avaleht
@@ -405,6 +419,6 @@ app.use('/signin', signinRouter);
 
 //isiklik pildigalerii
 const myGalleryPhotoRouter = require('./routes/myGalleryPhotoRoutes');
-app.use('/mygalleryphoto', myGalleryPhotoRouter);
+app.use('/mygalleryphoto', loginCheck.isLogin, myGalleryPhotoRouter);
 
 app.listen(5213);

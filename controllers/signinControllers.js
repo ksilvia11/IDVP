@@ -28,7 +28,7 @@ const signinPagePost = async (req, res) => {
 			database: process.env.DB_NAME,
 		});
 		
-		let sqlReq = 'SELECT id, password FROM users WHERE email = ?';
+		let sqlReq = 'SELECT id, password, firstname FROM users WHERE email = ?';
 		const [users] = await conn.execute(sqlReq, [req.body.emailInput]);
 		//kui sellist üldse ei leitud
 		if(users.length === 0){
@@ -39,8 +39,10 @@ const signinPagePost = async (req, res) => {
 		const match = await argon.verify(user.password, req.body.passwordInput);
 		if(match){
 			console.log('oled sisseloginud kasutajana: ' + user.id);
-			//paneme ses käima ja salvestame ses muutuja
+			//paneme ses käima ja salvestame ses muutuja + username
 			req.session.userId = user.id;
+			req.session.userName = user.firstname;
+			
 			return res.redirect('/home');
 		} else {
 			return res.render ('signin', {notice: 'Kasutajatunnis ja/või salsõna on vale'});

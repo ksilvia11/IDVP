@@ -6,8 +6,9 @@
 </head>
 <body>
 <img src="../pic/veebiprogrammeerimine_2026_ID.png" alt="Banner">
+	<h2><i> ◝(ᵔᗜᵔ)◜ Tere tulemast, <%= userName || 'Kasutaja' %>!</i></h2>
 	<h1> Galeriipildid </h1>
-	<p> Siin lehel saad imetleda pilte </p>
+	<p> Siin lehel saad imetleda enda pilte </p>
 	<hr>
 	<ul>
 		<li><a href="/home">Tagasi avalehele</a></li>
@@ -21,6 +22,17 @@
             <div class="photo-card">
                 <img src="/gallery/thumbs/<%= photo.filename %>" alt="<%= photo.alttext || 'Galerii foto' %>">
                 <p><%= photo.alttext || 'Uusim avalik foto' %></p>
+				
+				<p class="privacy-status">
+                    Pildi privaatsus info: 
+                    <% if (photo.privacy == 1) { %>
+                        Privaatne
+                    <% } else if (photo.privacy == 2) { %>
+                        Ainult registreeritud kasutajatele
+                    <% } else { %>
+                        Avalik
+                    <% } %>
+                </p>
             </div>
         <% }) %>
     <% } else { %>

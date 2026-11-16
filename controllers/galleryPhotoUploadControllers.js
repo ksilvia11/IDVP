@@ -7,7 +7,7 @@ const sharp = require('sharp');
 //@access public
 
 const galleryPhotoUpload = (req, res) => {
-	res.render('galleryphotoupload');
+	res.render('galleryphotoupload', { userName: req.session.userName });
 }; 
 
 //@description home page for uploading pictures
@@ -16,6 +16,7 @@ const galleryPhotoUpload = (req, res) => {
 
 
 const galleryPhotoUploadPost = async (req, res) => {
+	const userName = req.session.userName;
 	//console.log(req.file);
 	//console.log(req.body);
 	let conn;
@@ -48,11 +49,11 @@ const galleryPhotoUploadPost = async (req, res) => {
 		});
 		const [result] = await conn.execute(sqlReq, [fileName, req.file.originalname, req.body.altInput, req.body.privacyInput, userId]);
 		console.log('Salvestati foto kirje id: ' + result.insertId);
-		res.render('galleryphotoupload');
+		res.render('galleryphotoupload', { userName: userName });
 	}
 	catch (err) {
 		console.log('Viga: ' + err);
-		res.render('galleryphotoupload');
+		res.render('galleryphotoupload', { userName: userName });
 		
 	}
 	finally {
