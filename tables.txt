@@ -3,3 +3,10 @@ CREATE TABLE `if26_silvia_kukk`.`galleryphotos` (`id` INT(4) NOT NULL AUTO_INCRE
 
 Kasutajakontod
 CREATE TABLE `if26_silvia_kukk`.`users` (`id` INT(4) NOT NULL AUTO_INCREMENT , `firstname` VARCHAR(140) NOT NULL , `lastname` VARCHAR(100) NOT NULL , `birthdate` DATE NOT NULL , `gender` INT(1) NOT NULL , `email` VARCHAR(250) NOT NULL , `password` VARCHAR(120) NOT NULL , `created` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+
+Uudiste üleslaadimine tabel
+CREATE TABLE `if26_silvia_kukk`.`news` (`id` INT(4) NOT NULL AUTO_INCREMENT , `news_title` VARCHAR(100) NOT NULL , `news_text` TEXT NOT NULL , `newsphoto_id` INT(4) NULL , `newsphoto_alttext` VARCHAR(256) NULL , `privacy` INT(4) NOT NULL , `userid` INT(4) NOT NULL , `created` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP , `expire_date` DATE NOT NULL , `deleted` DATETIME NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ expire_date - DATE
+ 
+News fotode tabel
+CREATE TABLE `if26_silvia_kukk`.`newsphoto` (`id` INT(4) NOT NULL AUTO_INCREMENT , `filename` VARCHAR(100) NOT NULL , `origname` VARCHAR(100) NOT NULL , `alttext` VARCHAR(256) NULL , `privacy` INT(1) NOT NULL , `userid` INT(4) NOT NULL , `created` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP , `deleted` DATETIME NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;

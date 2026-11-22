@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+	<meta charset="utf-8">
+	<title>Silvia Kukk, veebiprogrammeerimine</title>
+</head>
+<body>
+<img src="../pic/veebiprogrammeerimine_2026_ID.png" alt="Banner">
+	<h2><i> ◝(ᵔᗜᵔ)◜ Tere tulemast, <%= userName || 'Kasutaja' %>!</i></h2>
+	<h1> Uudiste üleslaadimine </h1>
+	<p> Siin lehel saad lisada uudiseid </p>
+	<hr>
+	<ul>
+		<li><a href="/home">Tagasi avalehele</a></li>
+		<li><a href="/logout">Logi välja</a></li>
+	
+	</ul>
+	<hr>
+	<form method="POST">
+    <label for="titleInput">Uudise pealkiri</label>
+    <input type="text" name="titleInput" id="titleInput" placeholder="Uudise pealkiri ..." required>
+    <br>
+    <label for="contentInput">Uudise sisu</label>
+    <br>
+    <textarea id="contentInput" name="contentInput" placeholder="Uudise sisu ..." required rows="5" cols="80" maxlength="2000"></textarea>
+    <br>
+    <label for="expireInput">Uudise aegumiskuupäev</label>
+    <input type="date" name="expireInput" id="expireInput" required>
+    <br>
+    <input type="submit" name="newsSubmit" value="Salvesta">
+</form>
+	
+</body>
+</html>

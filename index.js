@@ -22,20 +22,27 @@ const bodyparser = require('body-parser');
 //käivitan funktsiooni express() ja annan nimeks app
 const app = express();
 //mysql ses seadistused
-const options = {
-    host: process.env.DB_HOST,
-	port: 3306,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASS,
-    database: process.env.DB_NAME
-};
+const sessionStore = new MySQLStore({
+	host: process.env.DB_HOST,
+	user: process.env.DB_USER,
+	password: process.env.DB_PASS,
+	database: process.env.DB_NAME
+});
 
-const sessionStore = new MySQLStore(options);
+//const sessionStore = new MySQLStore(options);
 
 
 
 //võtame kasutusele ses halduri
-app.use(session({secret: process.env.SES_SECRET, saveUninitialized: false, resave: true, store: sessionStore}));
+app.use(session({
+	secret: process.env.SES_SECRET,
+	store: sessionStore,
+	saveUninitialized: false,
+	resave: false,
+	cookie: {
+		maxAge: 1000 * 60 * 60 * 1 //sessiooni küpsiste aegumisaeg
+	}
+}));
 //määrame renderdusmootori: EJS
 app.set('view engine', 'ejs');
 //määrame avalikuna kasutatava kataloogi
@@ -420,5 +427,9 @@ app.use('/signin', signinRouter);
 //isiklik pildigalerii
 const myGalleryPhotoRouter = require('./routes/myGalleryPhotoRoutes');
 app.use('/mygalleryphoto', loginCheck.isLogin, myGalleryPhotoRouter);
+
+//uudiste üleslaadimine
+const addnewsRouter = require('./routes/addnewsRoutes');
+app.use('/addnews', addnewsRouter);
 
 app.listen(5213);
