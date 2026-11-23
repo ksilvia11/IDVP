@@ -8,7 +8,7 @@
 <img src="../pic/veebiprogrammeerimine_2026_ID.png" alt="Banner">
 	<h2><i> ◝(ᵔᗜᵔ)◜ Tere tulemast, <%= userName || 'Kasutaja' %>!</i></h2>
 	<h1> Uudiste üleslaadimine </h1>
-	<p> Siin lehel saad lisada uudiseid </p>
+	<p> Siin lehel saad lisada päevakajalisi uudiseid </p>
 	<hr>
 	<ul>
 		<li><a href="/home">Tagasi avalehele</a></li>
@@ -16,7 +16,7 @@
 	
 	</ul>
 	<hr>
-	<form method="POST">
+	<form method="POST" enctype="multipart/form-data">
     <label for="titleInput">Uudise pealkiri</label>
     <input type="text" name="titleInput" id="titleInput" placeholder="Uudise pealkiri ..." required>
     <br>
@@ -27,6 +27,13 @@
     <label for="expireInput">Uudise aegumiskuupäev</label>
     <input type="date" name="expireInput" id="expireInput" required>
     <br>
+	<br><br>
+		<label for="photoInput">Lisa uudisele pildifail (jpg)</label>
+		<input id="photoInput" name="photoInput" type="file">
+		<br><br>
+		<label for="altInput">Foto alternatiivtekst (alt)</label>
+		<input id="altInput" name="altInput" type="text" placeholder="Sellel fotol on ...">
+		<br>
     <input type="submit" name="newsSubmit" value="Salvesta">
 </form>
 	

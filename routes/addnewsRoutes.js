@@ -8,7 +8,7 @@ router.use(loginCheck.isLogin);
 
 //seadistame multer vahevara (middleware) failide üleslaadimiseks
 //määran üleslaadimise kataloogi
-//const upload = multer({dest: './public/gallery/orig/'});
+const upload = multer({dest: './public/gallery/orig/'});
 
 //kasutatavad kontrollerid
 const {
@@ -18,10 +18,10 @@ const {
 
 router.route('/').get(addnewsPage);
 
-router.route('/').post(addnewsPagePost);
+router.route('/').post(upload.single('photoInput'),addnewsPagePost);
 
 //post osa suunatakse läbi vahevara - upload
-router.route('/').post(upload.single('photoInput'), galleryPhotoUploadPost);
+//router.route('/').post(upload.single('photoInput'), galleryPhotoUploadPost);
 
 //moodul
 module.exports = router;

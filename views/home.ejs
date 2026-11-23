@@ -3,6 +3,36 @@
 <head>
 	<meta charset="utf-8">
 	<title>Silvia Kukk, veebiprogrammeerimine</title>
+    <title>Avaleht</title>
+	<style>
+    .latest-news {
+        border: 1px solid #ccc;
+        padding: 10px 15px;
+        margin-top: 15px;
+        border-radius: 5px;
+        background-color: #fafafa;
+        max-width: 600px; 
+    }
+
+    .latest-news h3 {
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+
+    .news-image-small {
+        max-width: 200px; 
+        height: auto;
+        border-radius: 4px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+	
+    .latest-news p {
+        font-size: 0.9rem;
+        color: #333;
+    }
+	</style>
+	
 </head>
 <body>
 <img src="pic/veebiprogrammeerimine_2026_ID.png" alt="Banner">
@@ -11,7 +41,7 @@
 	 <p>See leht on loodud veebiprogrammeerimise kursusel <a href="https://www.tlu.ee">Tallinna Ülikoolis</a> ning ei sislda tõsiseltvõetavat sisu!</p>
 	
 
-
+	
 
 	<ul>
 		<li><a href="/logout">Logi välja</a></li>
@@ -21,8 +51,31 @@
 		<li><a href="/galleryPhotoUpload">Fotode üleslaadimine pildigaleriise</a></li>
 		<li><a href="/myGalleryPhoto">Enda fotode pildigalerii</a></li>
 		<li><a href="/galleryPhoto">Fotode pildigalerii</a></li>
+		<li><a href="/addnews">Lisa uudiseid</a></li>
+		<li><a href="/readnews">Loe uudiseid</a></li>
+		
 	</ul>
 	
+	<div class="latest-news">
+        <h2>Viimane uudis</h2>
+        
+        <% if (latestNews) { %>
+            <h3><%= latestNews.news_title %></h3>
+            <p><small>Lisatud: <%= new Date(latestNews.created).toLocaleDateString('et-EE') %></small></p>
+            
+            <% if (latestNews.filename) { %>
+                <div>
+                    <img src="/gallery/news_rez/<%= latestNews.filename %>" alt="<%= latestNews.alttext %>" class="news-image">
+                </div>
+            <% } %>
+            
+            <p><%= latestNews.news_text %></p>
+        <% } else { %>
+            <p>Hetkel ei ole ühtegi aktiivset uudist.</p>
+        <% } %>
+    </div>
+</body>
+</html>
 
 
 </body>

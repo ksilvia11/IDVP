@@ -88,9 +88,37 @@ app.get('/', async (req,res)=>{
 
 
 //sisselogitud kasutajate avaleht
-app.get('/home', loginCheck.isLogin, (req, res) => {
-	res.render('home', { userName: req.session.userName });
+app.get('/home', loginCheck.isLogin, async (req, res) => {
+	let conn;
+    try {
+        conn = await mysql.createConnection({
+            host: process.env.DB_HOST,
+            user: process.env.DB_USER,
+            password: process.env.DB_PASS,
+            database: process.env.DB_NAME
+        });
+
+        const today = new Date().toISOString().split('T')[0];
+
+        // Päring, mis võtab kõige viimase aegumata ja kustutamata uudise
+        const sql = 'SELECT news.news_title, news.news_text, news.created, newsphoto.filename, newsphoto.alttext FROM news LEFT JOIN newsphoto ON news.newsphoto_id = newsphoto.id  WHERE news.expire_date >= ? AND news.deleted IS NULL ORDER BY news.id DESC LIMIT 1';
+
+        const [rows] = await conn.execute(sql, [today]);
+        const latestNews = rows.length > 0 ? rows[0] : null;
+
+        res.render('home', { userName: req.session.userName, latestNews: latestNews });
+
+    } catch (err) {
+        console.log('Viga kodulehe uudise laadimisel: ' + err);
+        res.render('home', { userName: req.session.userName, latestNews: null });
+    } finally {
+        if (conn) {
+            await conn.end();
+        }
+    }
 });
+/* 	res.render('home', { userName: req.session.userName });
+}); */
 
 //sisselogitud kasutajate avaleht
 app.get('/logout', (req, res) => {
@@ -407,6 +435,7 @@ app.post('/eestifilm/ametid_add', async (req, res) => {
     }
 }); */
 
+
 	
 //galeriipiltide üleslaadimine
 const galleryPhotoUploadRouter = require('./routes/galleryPhotoUploadRoutes');
@@ -431,5 +460,9 @@ app.use('/mygalleryphoto', loginCheck.isLogin, myGalleryPhotoRouter);
 //uudiste üleslaadimine
 const addnewsRouter = require('./routes/addnewsRoutes');
 app.use('/addnews', addnewsRouter);
+
+//uudiste üleslaadimine
+const readnewsRouter = require('./routes/readnewsRoutes');
+app.use('/readnews', readnewsRouter);
 
 app.listen(5213);
