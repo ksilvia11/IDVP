@@ -8,10 +8,15 @@ router.use(loginCheck.isLogin);
 
 //kasutatavad kontrollerid
 const {
+	galleryHome,
 	galleryGet
 	} = require('../controllers/galleryPhotoControllers');
 
-router.route('/').get(galleryGet);
+router.route('/').get(galleryHome);
+
+router.route('/:page').get(galleryGet)
+
+//router.route('/my').get(myGalleryPage);
 
 
 //moodul

@@ -3,6 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<title>Silvia Kukk, veebiprogrammeerimine</title>
+	<link rel="stylesheet" href="/style/gallery.css">
+	<script src="/script/gallery.js"defer></script>
 </head>
 <body>
 <img src="../pic/veebiprogrammeerimine_2026_ID.png" alt="Banner">
@@ -16,17 +18,25 @@
 	
 	</ul>
 	<hr>
-	<div class="gallery-grid">
-    <% if (photos && photos.length > 0) { %>
-        <% photos.forEach(photo => { %>
-            <div class="photo-card">
-                <img src="/gallery/thumbs/<%= photo.filename %>" alt="<%= photo.alttext || 'Galerii foto' %>">
-                <p><%= photo.alttext || 'Uusim avalik foto' %></p>
-            </div>
-        <% }) %>
-    <% } else { %>
-        <p>Galeriis ei ole pilte.</p>
-    <% } %>
+	
+	<!--Dialoogiaken normaalsuuruses fotode näitamiseks-->
+	<dialog id="modal" class="modalarea">
+		<span id="modalClose" class="modalclose">&times;</span>
+		<div class="modalhorizontal">
+			<div class="modalvertical">
+				<p id="modalCaption"></p>
+				<img id="modalImage" src="../pic/empty.png" alt="galeriipilt">
+			</div>
+		</div>
+	</dialog>
+	
+	<p><%- links %></p>
+	
+	<div id="gallery" class="gallery">
+		<% galleryData.forEach(function(image){ %>
+		  <img src="<%=imagehref%><%=image.src%>" alt="<%=image.alt%>" class="thumbs" data-id="<%= image.id %>" data-filename="<%= image.src %>">
+		<% }); %>
+    
 </div>
 	
 </body>

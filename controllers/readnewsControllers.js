@@ -21,7 +21,7 @@ const readnewsPage = async (req, res) => {
 		// Saame tänase kuupäeva formaadis YYYY-MM-DD
 		const today = new Date().toISOString().split('T')[0];
 		
-		const sqlReq = 'SELECT news.news_title, news.news_text, news.created, newsphoto.filename, newsphoto.alttext, users.firstname, users.lastname FROM news LEFT JOIN newsphoto ON news.newsphoto_id = newsphoto.id JOIN users ON news.userid = users.id WHERE news.expire_date >= ? AND news.deleted IS NULL ORDER BY news.id DESC';
+		const sqlReq = 'SELECT news.news_title, news.news_text, news.created, newsphoto.filename, newsphoto.alttext, users.firstname, users.lastname FROM news LEFT JOIN newsphoto ON news.newsphoto_id = newsphoto.id JOIN users ON news.userid = users.id WHERE news.deleted IS NULL ORDER BY news.id DESC';
         const [uudised] = await conn.execute(sqlReq, [today]);
 
 		res.render('readnews', { photoData: uudised, userName: req.session.userName });
